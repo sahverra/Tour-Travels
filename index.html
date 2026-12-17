@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123a32">
+    <meta name="description" content="Curated Kashmir tours, houseboat stays and Himalayan journeys.">
+    <title>Kashmir Rooh | Journeys Beyond Ordinary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous">
+    <style>
+        :root {
+            --pine: #183c57;
+            --pine-dark: #0d2638;
+            --saffron: #e0a75a;
+            --cream: #eef3f4;
+            --snow: #fff;
+            --ink: #1d2d38;
+            --muted: #70818a;
+            --line: #dde7ea;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow-x: hidden;
+            color: var(--ink);
+            background: var(--snow);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .topbar {
+            position: absolute;
+            z-index: 30;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 22px 0;
+            color: var(--snow);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .topbar.scrolled {
+            position: fixed;
+            padding: 12px 0;
+            background: rgba(13, 38, 56, 0.96);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+            backdrop-filter: blur(16px);
+            animation: slideDown 0.45s ease;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font: 800 21px "Manrope", sans-serif;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .brand-emblem {
+            display: grid;
+            width: 43px;
+            height: 43px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 50%;
+            color: var(--saffron);
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 2px;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 31px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .nav-links .mobile-nav-cta {
+            display: none;
+        }
+
+        .nav-links a::after {
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            content: "";
+            background: var(--saffron);
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:focus-visible,
+        .nav-cta:focus-visible,
+        .menu-toggle:focus-visible {
+            outline: 2px solid var(--saffron);
+            outline-offset: 5px;
+        }
+
+        .nav-cta,
+        .menu-toggle {
+            border: 0;
+            color: var(--snow);
+            background: transparent;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            transition: background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .nav-cta:hover {
+            border-color: var(--saffron);
+            background: var(--saffron);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        .hero {
+            position: relative;
+            display: grid;
+            min-height: 760px;
+            height: 100vh;
+            max-height: 900px;
+            place-items: center;
+            overflow: hidden;
+            color: var(--snow);
+            background: url("https://i.pinimg.com/1200x/c3/f5/e9/c3f5e99b48f9a1852efdf9a9cea53802.jpg") center 42% / cover no-repeat;
+        }
+
+        .escape-video {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero::before {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            content: "";
+            background: linear-gradient(90deg, rgba(7, 28, 43, 0.84), rgba(7, 28, 43, 0.18));
+        }
+
+        .hero::after {
+            position: absolute;
+            right: -8%;
+            bottom: -35%;
+            width: 65%;
+            height: 75%;
+            content: "";
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            transform: rotate(-15deg);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: min(1180px, calc(100% - 48px));
+            margin: auto;
+            padding-top: 56px;
+        }
+
+        .hero-kicker,
+        .kicker {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--saffron);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+        }
+
+        .hero-kicker::before,
+        .kicker::before {
+            width: 38px;
+            height: 1px;
+            content: "";
+            background: currentColor;
+        }
+
+        .hero h1 {
+            max-width: 780px;
+            margin: 20px 0 22px;
+            font: 700 clamp(58px, 8vw, 112px) / 0.91 "Playfair Display", serif;
+            letter-spacing: -4px;
+        }
+
+        .hero h1 em {
+            display: block;
+            color: #dbc18a;
+            font-weight: 700;
+        }
+
+        .hero-copy {
+            max-width: 540px;
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 52px;
+            padding: 15px 24px;
+            border: 0;
+            border-radius: 3px;
+            color: var(--snow);
+            background: var(--pine);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn.saffron {
+            background: var(--saffron);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(8, 39, 31, 0.22);
+        }
+
+        .play-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 0;
+            color: var(--snow);
+            background: transparent;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .play-link span {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 50%;
+            transition: 0.25s ease;
+        }
+
+        .play-link:hover span {
+            color: var(--pine);
+            background: var(--snow);
+        }
+
+        .hero-stats {
+            position: absolute;
+            z-index: 3;
+            right: 5%;
+            bottom: 42px;
+            display: grid;
+            grid-template-columns: repeat(3, auto);
+            gap: 30px;
+        }
+
+        .hero-stat {
+            padding-left: 20px;
+            border-left: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .hero-stat strong {
+            display: block;
+            font: 700 24px "Manrope", sans-serif;
+        }
+
+        .hero-stat span {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .booking-wrap {
+            position: relative;
+            z-index: 10;
+            margin-top: -52px;
+        }
+
+        .booking {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr 1fr auto;
+            align-items: end;
+            gap: 16px;
+            padding: 20px;
+            border: 1px solid rgba(18, 58, 50, 0.07);
+            background: var(--snow);
+            box-shadow: 0 18px 55px rgba(28, 49, 42, 0.14);
+        }
+
+        .field {
+            padding: 5px 14px 7px;
+            border-right: 1px solid var(--line);
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            color: var(--ink);
+            background: transparent;
+            font-size: 13px;
+        }
+
+        .section {
+            padding: 110px 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 35px;
+            margin-bottom: 42px;
+        }
+
+        .section h2 {
+            margin-top: 14px;
+            font: 700 clamp(38px, 5vw, 58px) / 1.08 "Playfair Display", serif;
+            letter-spacing: -2px;
+        }
+
+        .section h2 em {
+            color: var(--saffron);
+        }
+
+        .section-intro {
+            max-width: 390px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+            perspective: 1400px;
+        }
+
+        .destination-card {
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+            color: var(--snow);
+            isolation: isolate;
+            transform: rotateY(-2deg);
+            transform-origin: center;
+            transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.55s ease;
+        }
+
+        .destination-card:nth-child(2),
+        .destination-card:nth-child(4) {
+            height: 420px;
+            transform: translateY(24px) rotateY(2deg);
+        }
+
+        .destination-card:nth-child(3),
+        .destination-card:nth-child(5) {
+            height: 420px;
+        }
+
+        .destination-card img {
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .destination-card::after {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            content: "";
+            background: linear-gradient(0deg, rgba(7, 32, 27, 0.82), transparent 68%);
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .destination-card:hover {
+            z-index: 3;
+            transform: translateY(-12px) rotateY(0) rotateX(2deg);
+            box-shadow: 0 28px 45px rgba(18, 58, 82, 0.22);
+        }
+
+        .destination-info {
+            position: absolute;
+            z-index: 2;
+            right: 24px;
+            bottom: 22px;
+            left: 24px;
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+        }
+
+        .destination-info small {
+            display: block;
+            margin-bottom: 7px;
+            color: #d6c69e;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .destination-info h3 {
+            font: 700 25px "Playfair Display", serif;
+        }
+
+        .card-arrow {
+            display: grid;
+            width: 43px;
+            height: 43px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 50%;
+            transition: 0.25s ease;
+        }
+
+        .destination-card:hover .card-arrow {
+            border-color: var(--saffron);
+            background: var(--saffron);
+        }
+
+        .experiences {
+            background: #f7fafb;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            perspective: 1300px;
+        }
+
+        .experience-card {
+            position: relative;
+            min-height: 360px;
+            overflow: hidden;
+            color: var(--snow);
+            background: var(--pine-dark);
+            box-shadow: 0 15px 32px rgba(13, 38, 56, 0.12);
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s ease;
+        }
+
+        .experience-card:nth-child(2) {
+            transform: translateY(22px) rotateY(-3deg);
+        }
+
+        .experience-card:nth-child(3) {
+            transform: rotateY(3deg);
+        }
+
+        .experience-card:hover {
+            z-index: 2;
+            transform: translateY(-10px) rotateX(3deg) rotateY(0);
+            box-shadow: 0 28px 48px rgba(13, 38, 56, 0.25);
+        }
+
+        .experience-card img {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            transition: transform 0.7s ease;
+        }
+
+        .experience-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .experience-card::after {
+            position: absolute;
+            inset: 0;
+            content: "";
+            background: linear-gradient(0deg, rgba(7, 27, 40, 0.94), rgba(7, 27, 40, 0.04) 78%);
+        }
+
+        .experience-card-copy {
+            position: absolute;
+            z-index: 1;
+            right: 24px;
+            bottom: 25px;
+            left: 24px;
+            transform: translateZ(30px);
+        }
+
+        .experience-card-copy small {
+            color: #f1c47d;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .experience-card-copy h3 {
+            margin: 8px 0;
+            font: 700 27px "Playfair Display", serif;
+        }
+
+        .experience-card-copy p {
+            max-width: 310px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .story {
+            overflow: hidden;
+            background: var(--cream);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 85px;
+        }
+
+        .story-visual {
+            position: relative;
+            height: 550px;
+        }
+
+        .story-visual img {
+            height: 100%;
+        }
+
+        .story-visual::before {
+            position: absolute;
+            z-index: -1;
+            right: -26px;
+            bottom: -26px;
+            width: 68%;
+            height: 72%;
+            content: "";
+            border: 8px solid var(--saffron);
+        }
+
+        .story-badge {
+            position: absolute;
+            right: -34px;
+            bottom: 42px;
+            width: 150px;
+            height: 150px;
+            padding: 22px;
+            border-radius: 50%;
+            color: var(--pine);
+            background: var(--snow);
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(23, 55, 46, 0.14);
+        }
+
+        .story-badge strong {
+            display: block;
+            margin: 18px 0 2px;
+            font: 700 33px "Playfair Display", serif;
+        }
+
+        .story-badge span {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .story-copy h2 {
+            margin: 16px 0 22px;
+            font: 700 clamp(38px, 5vw, 58px) / 1.08 "Playfair Display", serif;
+            letter-spacing: -2px;
+        }
+
+        .story-copy h2 em {
+            color: var(--saffron);
+        }
+
+        .story-copy > p {
+            margin-bottom: 15px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .experience-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 28px 0 32px;
+        }
+
+        .experience-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .experience-item i {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--pine);
+            background: #ebe3cf;
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .package-card {
+            border: 1px solid var(--line);
+            background: var(--snow);
+            transform-style: preserve-3d;
+            transition: 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px) rotateX(3deg) rotateY(-3deg);
+            box-shadow: 16px 24px 45px rgba(29, 54, 46, 0.16);
+        }
+
+        .package-image {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .package-image img {
+            height: 100%;
+            transition: 0.6s ease;
+        }
+
+        .package-card:hover .package-image img {
+            transform: scale(1.05);
+        }
+
+        .package-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 8px 11px;
+            color: var(--snow);
+            background: var(--pine);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .package-body {
+            padding: 23px;
+        }
+
+        .package-meta {
+            display: flex;
+            gap: 15px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .package-body h3 {
+            margin: 12px 0 9px;
+            font: 700 22px "Playfair Display", serif;
+        }
+
+        .package-body p {
+            min-height: 66px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .package-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 18px;
+            padding-top: 17px;
+            border-top: 1px solid var(--line);
+        }
+
+        .package-price strong {
+            display: block;
+            font: 700 21px "Manrope", sans-serif;
+        }
+
+        .package-price small {
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .round-link {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--pine);
+            background: #ebe7da;
+            transition: 0.25s ease;
+        }
+
+        .package-card:hover .round-link {
+            color: var(--snow);
+            background: var(--saffron);
+        }
+
+        .seasons {
+            background: var(--cream);
+        }
+
+        .season-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            perspective: 1200px;
+        }
+
+        .season-card {
+            min-height: 220px;
+            padding: 26px 22px;
+            border: 1px solid rgba(24, 60, 87, 0.08);
+            background: var(--snow);
+            box-shadow: 0 10px 24px rgba(13, 38, 56, 0.05);
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .season-card:hover {
+            transform: translateY(-8px) rotateX(4deg) rotateY(-4deg);
+            box-shadow: 12px 20px 34px rgba(13, 38, 56, 0.13);
+        }
+
+        .season-icon {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 20px;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--pine);
+            background: #e8f0f3;
+            font-size: 18px;
+            transform: translateZ(24px);
+        }
+
+        .season-card h3 {
+            margin-bottom: 8px;
+            font: 700 21px "Playfair Display", serif;
+            transform: translateZ(18px);
+        }
+
+        .season-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .escape {
+            position: relative;
+            min-height: 470px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            color: var(--snow);
+            background: #09271f;
+        }
+
+        .escape::before {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            content: "";
+            background: linear-gradient(90deg, rgba(7, 35, 29, 0.92), rgba(7, 35, 29, 0.28));
+        }
+
+        .escape-content {
+            position: relative;
+            z-index: 2;
+            max-width: 620px;
+        }
+
+        .escape h2 {
+            margin: 16px 0;
+            font: 700 clamp(42px, 6vw, 68px) / 1.02 "Playfair Display", serif;
+        }
+
+        .escape h2 em {
+            color: #dbc18a;
+        }
+
+        .escape p {
+            max-width: 490px;
+            margin-bottom: 25px;
+            color: rgba(255, 255, 255, 0.82);
+            line-height: 1.8;
+        }
+
+        .testimonials {
+            background: #faf9f5;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .quote-card {
+            padding: 30px;
+            border: 1px solid var(--line);
+            background: var(--snow);
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-7px) rotateX(3deg) rotateY(-2deg);
+            box-shadow: 12px 18px 34px rgba(13, 38, 56, 0.1);
+        }
+
+        .quote-card .stars {
+            color: var(--saffron);
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .quote-card > p {
+            min-height: 140px;
+            margin: 20px 0 24px;
+            color: #5e6965;
+            font: italic 700 16px / 1.75 "Playfair Display", serif;
+        }
+
+        .person {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .person img {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+        }
+
+        .person strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .person small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .newsletter {
+            padding: 45px 0;
+            color: var(--snow);
+            background: var(--pine);
+        }
+
+        .newsletter-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .newsletter h2 {
+            font: 700 31px "Playfair Display", serif;
+        }
+
+        .newsletter p {
+            margin-top: 5px;
+            color: rgba(255, 255, 255, 0.68);
+            font-size: 12px;
+        }
+
+        .subscribe {
+            display: flex;
+            width: min(440px, 100%);
+            padding: 5px;
+            background: var(--snow);
+        }
+
+        .subscribe input {
+            min-width: 0;
+            flex: 1;
+            padding: 0 15px;
+            border: 0;
+            outline: 0;
+            font-size: 12px;
+        }
+
+        .subscribe button {
+            min-height: 43px;
+            border: 0;
+            color: var(--snow);
+            background: var(--saffron);
+            cursor: pointer;
+        }
+
+        footer {
+            padding: 50px 0 22px;
+            color: var(--snow);
+            background: var(--pine-dark);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 0.7fr 0.8fr 1.2fr;
+            gap: 45px;
+            padding-bottom: 32px;
+        }
+
+        .footer-brand p {
+            max-width: 300px;
+            margin: 18px 0;
+            color: #aebdb7;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .socials {
+            display: flex;
+            gap: 8px;
+        }
+
+        .socials a {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border: 1px solid #48635b;
+            border-radius: 50%;
+            font-size: 11px;
+            transition: 0.25s ease;
+        }
+
+        .socials a:hover {
+            border-color: var(--saffron);
+            background: var(--saffron);
+        }
+
+        footer h4 {
+            margin-bottom: 18px;
+            font: 700 13px "Manrope", sans-serif;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            display: grid;
+            gap: 12px;
+        }
+
+        .footer-links a,
+        .footer-contact p {
+            color: #aebdb7;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .footer-links a:hover {
+            color: #dbc18a;
+        }
+
+        .footer-plan-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: #f1c47d;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+        }
+
+        .footer-plan-link:hover {
+            color: var(--snow);
+        }
+
+        .footer-contact p {
+            margin-bottom: 12px;
+        }
+
+        .footer-contact i {
+            width: 18px;
+            color: var(--saffron);
+        }
+
+        .copyright {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 22px;
+            border-top: 1px solid #29483f;
+            color: #8da198;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .video-modal {
+            position: fixed;
+            z-index: 100;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            border: 0;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            opacity: 0;
+            background: rgba(4, 20, 16, 0.92);
+            transition: 0.35s ease;
+        }
+
+        .video-modal:not([open]) {
+            display: none;
+        }
+
+        .video-modal[open] {
+            display: grid;
+            opacity: 1;
+        }
+
+        .video-modal-inner {
+            position: relative;
+            width: min(980px, 100%);
+        }
+
+        .video-modal video {
+            width: 100%;
+            max-height: 78vh;
+            display: block;
+            background: #000;
+        }
+
+        .video-close {
+            position: absolute;
+            z-index: 2;
+            top: -46px;
+            right: 0;
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            color: var(--snow);
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .toast {
+            position: fixed;
+            z-index: 50;
+            bottom: 25px;
+            left: 50%;
+            padding: 14px 20px;
+            border-radius: 3px;
+            color: var(--snow);
+            background: var(--pine-dark);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+            font-size: 12px;
+            transform: translate(-50%, 100px);
+            transition: 0.35s ease;
+        }
+
+        .toast.show {
+            transform: translate(-50%, 0);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        @media (max-width: 980px) {
+            .nav-links {
+                gap: 18px;
+                font-size: 10px;
+            }
+
+            .booking {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .booking .btn {
+                width: 100%;
+            }
+
+            .destination-grid {
+                grid-template-columns: 1fr 1fr;
+                perspective: none;
+            }
+
+            .destination-card:first-child {
+                grid-column: span 2;
+            }
+
+            .destination-card,
+            .destination-card:nth-child(2),
+            .destination-card:nth-child(3),
+            .destination-card:nth-child(4),
+            .destination-card:nth-child(5) {
+                height: 360px;
+                transform: none;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .experience-card:nth-child(2),
+            .experience-card:nth-child(3) {
+                transform: none;
+            }
+
+            .season-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .story-grid {
+                gap: 55px;
+            }
+
+            .story-badge {
+                right: -12px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1.3fr 0.7fr 1fr;
+            }
+
+            .footer-contact {
+                grid-column: 2 / 4;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .nav-cta {
+                display: none;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container,
+            .hero-content {
+                width: min(100% - 34px, 540px);
+            }
+
+            .topbar {
+                position: fixed;
+                z-index: 50;
+                padding: 10px 0;
+                border-bottom-color: rgba(255, 255, 255, 0.12);
+                background: rgba(13, 38, 56, 0.88);
+                backdrop-filter: blur(14px);
+            }
+
+            .brand {
+                gap: 9px;
+                font-size: 15px;
+                letter-spacing: 1px;
+            }
+
+            .brand-emblem {
+                width: 36px;
+                height: 36px;
+                flex: 0 0 36px;
+            }
+
+            .menu-toggle {
+                position: relative;
+                z-index: 46;
+                display: grid;
+                width: 44px;
+                height: 44px;
+                place-items: center;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.08);
+                font-size: 19px;
+            }
+
+            .nav-links {
+                position: fixed;
+                z-index: 45;
+                top: 0;
+                right: 0;
+                width: min(86%, 360px);
+                height: 100vh;
+                height: 100dvh;
+                padding: calc(88px + env(safe-area-inset-top)) 28px 30px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                border-left: 1px solid rgba(224, 167, 90, 0.3);
+                background: linear-gradient(160deg, #173e58, #0d2638 72%);
+                box-shadow: -20px 0 50px rgba(0, 0, 0, 0.32);
+                transform: translateX(100%);
+                transition: transform 0.35s ease;
+            }
+
+            .nav-links.open {
+                transform: translateX(0);
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 14px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                font-size: 14px;
+                letter-spacing: 1.2px;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-links .mobile-nav-cta {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 9px;
+                margin-top: 12px;
+                padding: 14px 16px;
+                border: 1px solid var(--saffron);
+                border-radius: 3px;
+                color: var(--pine-dark);
+                background: var(--saffron);
+                font-size: 12px;
+                letter-spacing: 0.8px;
+            }
+
+            .hero {
+                min-height: 680px;
+                height: 92vh;
+                background-position: 58% center;
+            }
+
+            .hero h1 {
+                margin-top: 18px;
+                font-size: clamp(52px, 16vw, 78px);
+                letter-spacing: -3px;
+            }
+
+            .hero-copy {
+                max-width: 410px;
+                font-size: 14px;
+            }
+
+            .hero-actions {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .hero-stats {
+                right: 17px;
+                bottom: 25px;
+                gap: 12px;
+            }
+
+            .hero-stat {
+                padding-left: 10px;
+            }
+
+            .hero-stat strong {
+                font-size: 18px;
+            }
+
+            .hero-stat span {
+                font-size: 7px;
+            }
+
+            .booking-wrap {
+                margin-top: -22px;
+            }
+
+            .booking {
+                grid-template-columns: 1fr 1fr;
+                padding: 13px;
+            }
+
+            .field {
+                padding: 8px;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .booking .field:last-of-type {
+                border-bottom: 0;
+            }
+
+            .booking .btn {
+                grid-column: span 2;
+            }
+
+            .section {
+                padding: 75px 0;
+            }
+
+            .section-head {
+                align-items: flex-start;
+                flex-direction: column;
+                margin-bottom: 30px;
+            }
+
+            .section-intro {
+                margin-top: -10px;
+            }
+
+            .destination-grid,
+            .package-grid,
+            .experience-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .destination-card,
+            .destination-card:nth-child(2),
+            .destination-card:nth-child(3),
+            .destination-card:nth-child(4),
+            .destination-card:nth-child(5),
+            .destination-card:first-child {
+                grid-column: auto;
+                height: 360px;
+            }
+
+            .experience-card {
+                min-height: 330px;
+            }
+
+            .season-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 55px;
+            }
+
+            .story-visual {
+                height: 430px;
+                margin-right: 12px;
+            }
+
+            .story-badge {
+                right: -10px;
+                bottom: 28px;
+                width: 130px;
+                height: 130px;
+            }
+
+            .story-badge strong {
+                margin-top: 12px;
+            }
+
+            .experience-list {
+                grid-template-columns: 1fr;
+            }
+
+            .package-image {
+                height: 280px;
+            }
+
+            .package-body p,
+            .quote-card > p {
+                min-height: auto;
+            }
+
+            .escape {
+                min-height: 480px;
+                background-attachment: scroll;
+            }
+
+            .newsletter-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .subscribe {
+                height: 54px;
+            }
+
+            .subscribe button {
+                min-width: 100px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px 18px;
+            }
+
+            .footer-brand,
+            .footer-contact {
+                grid-column: span 2;
+            }
+
+            .footer-links {
+                gap: 13px;
+            }
+
+            .footer-contact p {
+                overflow-wrap: anywhere;
+            }
+
+            .copyright {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 6px;
+                padding-top: 18px;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .hero-stats {
+                display: none;
+            }
+
+            .booking {
+                grid-template-columns: 1fr;
+            }
+
+            .booking .btn {
+                grid-column: auto;
+            }
+
+            .story-visual {
+                height: 390px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar" id="topbar">
+        <div class="container nav">
+            <a class="brand" href="#home" aria-label="Kashmir Rooh home">
+                <span class="brand-emblem"><i class="fa-solid fa-mountain-sun"></i></span>
+                <span>Kashmir Rooh<small>Travel &amp; Tours</small></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+                <a href="#home">Home</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#packages">Journeys</a>
+                <a href="#stories">Reviews</a>
+                <a href="#contact">Contact</a>
+                <a class="mobile-nav-cta" href="#booking">Plan your trip <i class="fa-solid fa-arrow-right"></i></a>
+            </nav>
+
+            <a class="nav-cta" href="#booking">Plan your trip <i class="fa-solid fa-arrow-right"></i></a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-kicker">The valley awaits</div>
+                <h1>Kashmir, <em>in its purest form.</em></h1>
+                <p class="hero-copy">Quiet valleys, mountain roads and warm local moments.</p>
+                <div class="hero-actions">
+                    <a class="btn saffron" href="#packages">Explore journeys <i class="fa-solid fa-arrow-right"></i></a>
+                    <button class="play-link" id="playStory" type="button"><span><i class="fa-solid fa-play"></i></span> Our Kashmir story</button>
+                </div>
+            </div>
+
+            <div class="hero-stats" aria-label="Travel highlights">
+                <div class="hero-stat"><strong>12+</strong><span>Years in Kashmir</span></div>
+                <div class="hero-stat"><strong>4.9</strong><span>Guest rating</span></div>
+                <div class="hero-stat"><strong>30+</strong><span>Curated routes</span></div>
+            </div>
+        </section>
+
+        <div class="container booking-wrap" id="booking">
+            <form class="booking" id="bookingForm">
+                <div class="field">
+                    <label for="destinationInput">Where in Kashmir?</label>
+                    <input id="destinationInput" type="text" placeholder="Srinagar, Gulmarg..." required>
+                </div>
+                <div class="field">
+                    <label for="travelDate">Travel date</label>
+                    <input id="travelDate" type="date" required>
+                </div>
+                <div class="field">
+                    <label for="travelType">Trip style</label>
+                    <select id="travelType">
+                        <option>Family holiday</option>
+                        <option>Honeymoon</option>
+                        <option>Adventure</option>
+                        <option>Snow vacation</option>
+                    </select>
+                </div>
+                <button class="btn" type="submit">Find my trip <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+
+        <section class="section destinations" id="destinations">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="kicker">Handpicked places</div>
+                        <h2>Explore the <em>valley.</em></h2>
+                    </div>
+                </div>
+
+                <div class="destination-grid">
+                    <a class="destination-card reveal" id="dal-lake" href="#packages">
+                        <img src="https://i.pinimg.com/736x/68/92/69/6892696523bff5489d28d6c66456256b.jpg" alt="Srinagar and Dal Lake">
+                        <div class="destination-info">
+                            <div><small>Kashmir · Srinagar</small><h3>Dal Lake</h3></div>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                    <a class="destination-card reveal" id="gulmarg" href="#packages">
+                        <img src="https://i.pinimg.com/1200x/38/f5/60/38f56075c42d20f7ce095033f4e655c6.jpg" alt="Gulmarg snow and mountains">
+                        <div class="destination-info">
+                            <div><small>Snow paradise · Gulmarg</small><h3>Gulmarg</h3></div>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                    <a class="destination-card reveal" id="pahalgam" href="#packages">
+                        <img src="https://i.pinimg.com/736x/81/b9/e3/81b9e366d5fc899e1d72b4d7e1852890.jpg" alt="Pahalgam mountain valley">
+                        <div class="destination-info">
+                            <div><small>Valley of shepherds · Pahalgam</small><h3>Pahalgam</h3></div>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                    <a class="destination-card reveal" id="sonmarg" href="#packages">
+                        <img src="https://i.pinimg.com/736x/80/e5/26/80e5267f639cb67617bd6b0876e0e611.jpg" alt="Sonmarg alpine valley">
+                        <div class="destination-info">
+                            <div><small>Meadow of gold · Sonmarg</small><h3>Sonmarg</h3></div>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                    <a class="destination-card reveal" id="aru-valley" href="#packages">
+                        <img src="https://i.pinimg.com/1200x/cd/f1/85/cdf185f694b0c5bb79a0a36781d37b5d.jpg" alt="Aru Valley Kashmir">
+                        <div class="destination-info">
+                            <div><small>Hidden trails · Aru Valley</small><h3>Aru Valley</h3></div>
+                            <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section experiences" id="experiences">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="kicker">Moments to remember</div>
+                        <h2>Feel Kashmir, <em>your way.</em></h2>
+                    </div>
+                </div>
+
+                <div class="experience-grid">
+                    <article class="experience-card reveal">
+                        <img src="https://i.pinimg.com/1200x/8c/1d/6c/8c1d6c39113574cd9e286430c923e137.jpg" alt="Peaceful lake and mountain scenery">
+                        <div class="experience-card-copy">
+                            <small>On the water</small>
+                            <h3>A shikara morning</h3>
+                            <p>Let the lake wake slowly around you, with the mountains reflected in the water.</p>
+                        </div>
+                    </article>
+                    <article class="experience-card reveal">
+                        <img src="https://i.pinimg.com/1200x/35/99/f1/3599f1b981a3ee19e9278cc3752cac6a.jpg" alt="Snowy mountain peaks in Kashmir">
+                        <div class="experience-card-copy">
+                            <small>Above the valley</small>
+                            <h3>Gulmarg by gondola</h3>
+                            <p>Take in the snow-dusted peaks and wide-open Himalayan views from above.</p>
+                        </div>
+                    </article>
+                    <article class="experience-card reveal">
+                        <img src="https://i.pinimg.com/1200x/86/e2/21/86e221d1ac2ae6943e71155ffd2b9dba.jpg" alt="A traditional Kashmiri meal served with local dishes">
+                        <div class="experience-card-copy">
+                            <small>At the table</small>
+                            <h3>A taste of Kashmir</h3>
+                            <p>Discover local flavours, warming kahwa and the generous welcome of a shared meal.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section story" id="story">
+            <div class="container story-grid">
+                <div class="story-visual reveal">
+                    <img src="https://i.pinimg.com/736x/ab/d6/cb/abd6cbbce33e21dc7e02505d3caa44d7.jpg" alt="Traditional Kashmir landscape">
+                    <div class="story-badge"><strong>12+</strong><span>Seasons of local expertise</span></div>
+                </div>
+
+                <div class="story-copy reveal">
+                    <div class="kicker">A more personal Kashmir</div>
+                    <h2>Travel deeper.<br><em>Feel at home.</em></h2>
+                    <p>We create unhurried journeys shaped around your pace, interests and the moments you came to remember.</p>
+                    <p>Our local hosts take care of every detail, from scenic road journeys and comfortable stays to authentic food and hidden village trails.</p>
+                    <div class="experience-list">
+                        <div class="experience-item"><i class="fa-solid fa-route"></i> Thoughtful itineraries</div>
+                        <div class="experience-item"><i class="fa-solid fa-shield-heart"></i> Safe, trusted travel</div>
+                        <div class="experience-item"><i class="fa-solid fa-house"></i> Handpicked stays</div>
+                        <div class="experience-item"><i class="fa-solid fa-earth-asia"></i> Authentic local hosts</div>
+                    </div>
+                    <a class="btn" href="#contact">Meet our travel experts <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section packages" id="packages">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="kicker">Curated escapes</div>
+                        <h2>Journeys worth <em>taking.</em></h2>
+                    </div>
+                </div>
+
+                <div class="package-grid">
+                    <article class="package-card reveal">
+                        <div class="package-image">
+                            <img src="https://i.pinimg.com/736x/3d/92/b7/3d92b70ff146b471e346cf8628388956.jpg" alt="Srinagar houseboat stay">
+                            <span class="package-tag">Best seller</span>
+                        </div>
+                        <div class="package-body">
+                            <div class="package-meta"><span><i class="fa-regular fa-clock"></i> 5 Days</span><span><i class="fa-solid fa-location-dot"></i> Srinagar</span></div>
+                            <h3>Kashmir Classic</h3>
+                            <p>Dal Lake, Mughal gardens, Gulmarg meadows and a night aboard a traditional houseboat.</p>
+                            <div class="package-bottom">
+                                <div class="package-price"><strong>₹18,500</strong><small>per person</small></div>
+                                <a class="round-link" href="#contact" aria-label="Enquire about Kashmir Classic"><i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="package-card reveal">
+                        <div class="package-image">
+                            <img src="https://i.pinimg.com/736x/f7/88/2a/f7882a8bc04180b5211913717e8011ea.jpg" alt="Gulmarg snowy landscape">
+                            <span class="package-tag">Winter special</span>
+                        </div>
+                        <div class="package-body">
+                            <div class="package-meta"><span><i class="fa-regular fa-clock"></i> 6 Days</span><span><i class="fa-solid fa-location-dot"></i> Gulmarg</span></div>
+                            <h3>Snow &amp; Solitude</h3>
+                            <p>Snow trails, Gondola views, cosy stays and the quiet beauty of Kashmir in winter.</p>
+                            <div class="package-bottom">
+                                <div class="package-price"><strong>₹24,900</strong><small>per person</small></div>
+                                <a class="round-link" href="#contact" aria-label="Enquire about Snow and Solitude"><i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="package-card reveal">
+                        <div class="package-image">
+                            <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=88" alt="Pahalgam mountain view">
+                            <span class="package-tag">Honeymoon</span>
+                        </div>
+                        <div class="package-body">
+                            <div class="package-meta"><span><i class="fa-regular fa-clock"></i> 7 Days</span><span><i class="fa-solid fa-location-dot"></i> Pahalgam</span></div>
+                            <h3>Kashmir for Two</h3>
+                            <p>Private transfers, romantic stays and handpicked experiences across the valley.</p>
+                            <div class="package-bottom">
+                                <div class="package-price"><strong>₹32,000</strong><small>per couple</small></div>
+                                <a class="round-link" href="#contact" aria-label="Enquire about Kashmir for Two"><i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section seasons" id="seasons">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="kicker">Every season, a new Kashmir</div>
+                        <h2>Find your <em>perfect moment.</em></h2>
+                    </div>
+                </div>
+
+                <div class="season-grid">
+                    <article class="season-card reveal">
+                        <span class="season-icon"><i class="fa-solid fa-seedling"></i></span>
+                        <h3>Spring</h3>
+                        <p>Blossoming gardens, fresh air and the valley coming back to life.</p>
+                    </article>
+                    <article class="season-card reveal">
+                        <span class="season-icon"><i class="fa-solid fa-sun"></i></span>
+                        <h3>Summer</h3>
+                        <p>Cool mountain escapes, green meadows and long scenic days.</p>
+                    </article>
+                    <article class="season-card reveal">
+                        <span class="season-icon"><i class="fa-solid fa-leaf"></i></span>
+                        <h3>Autumn</h3>
+                        <p>Golden chinar leaves, quieter roads and warm afternoon light.</p>
+                    </article>
+                    <article class="season-card reveal">
+                        <span class="season-icon"><i class="fa-solid fa-snowflake"></i></span>
+                        <h3>Winter</h3>
+                        <p>Snowy slopes, cosy stays and a slower, softer side of Kashmir.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section testimonials" id="stories">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="kicker">Guest stories</div>
+                        <h2>Memories from <em>the valley.</em></h2>
+                    </div>
+                </div>
+                <div class="testimonial-grid">
+                    <article class="quote-card reveal">
+                        <div class="stars">★★★★★</div>
+                        <p>“Our Kashmir trip felt effortless and deeply personal. The houseboat, local guide and Pahalgam day were unforgettable.”</p>
+                        <div class="person">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="Guest portrait">
+                            <div><strong>Aarohi Mehta</strong><small>Travelled with family</small></div>
+                        </div>
+                    </article>
+                    <article class="quote-card reveal">
+                        <div class="stars">★★★★★</div>
+                        <p>“Gulmarg in snow was beyond beautiful. Every stay was warm, comfortable and exactly as promised.”</p>
+                        <div class="person">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Guest portrait">
+                            <div><strong>Rohan Kapoor</strong><small>Snow vacation</small></div>
+                        </div>
+                    </article>
+                    <article class="quote-card reveal">
+                        <div class="stars">★★★★★</div>
+                        <p>“They planned a peaceful honeymoon with all the special details. We felt cared for from arrival to departure.”</p>
+                        <div class="person">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Guest portrait">
+                            <div><strong>Nisha &amp; Arjun</strong><small>Honeymoon in Kashmir</small></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="escape">
+            <video class="escape-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1548018560-c7196548e84d?auto=format&fit=crop&w=2200&q=88">
+                <source src="kasmir.mp4" type="video/mp4">
+                <track kind="subtitles" src="kasmir.en.vtt" srclang="en" label="English">
+                <track kind="descriptions" src="kasmir-descriptions.en.vtt" srclang="en" label="English audio descriptions">
+            </video>
+            <div class="container">
+                <div class="escape-content reveal">
+                    <div class="kicker">Made for your story</div>
+                    <h2>Let Kashmir <em>stay with you.</em></h2>
+                    <p>Tell us how you love to travel. We will shape a private Kashmir journey with the right pace, stays and experiences.</p>
+                    <a class="btn saffron" href="#contact">Plan a custom journey <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <div class="container newsletter-inner">
+                <div>
+                    <h2>Seasonal stories, in your inbox.</h2>
+                    <p>Fresh itineraries, travel ideas and special Kashmir experiences.</p>
+                </div>
+                <form class="subscribe" id="subscribeForm">
+                    <input type="email" placeholder="Your email address" aria-label="Your email address" required>
+                    <button class="btn" type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="#home">
+                        <span class="brand-emblem"><i class="fa-solid fa-mountain-sun"></i></span>
+                        <span>Kashmir Rooh<small>Travel &amp; Tours</small></span>
+                    </a>
+                    <p>Thoughtful journeys, local stories and memorable stays across the Kashmir valley.</p>
+                    <div class="socials">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                    <a class="footer-plan-link" href="#booking">Plan your Kashmir trip <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div>
+                    <h4>Discover</h4>
+                    <div class="footer-links">
+                        <a href="#destinations">Destinations</a>
+                        <a href="#experiences">Local experiences</a>
+                        <a href="#packages">Journeys</a>
+                        <a href="#seasons">Best time to visit</a>
+                        <a href="#story">Our story</a>
+                        <a href="#stories">Guest reviews</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Popular</h4>
+                    <div class="footer-links">
+                        <a href="#gulmarg">Gulmarg</a>
+                        <a href="#pahalgam">Pahalgam</a>
+                        <a href="#sonmarg">Sonmarg</a>
+                        <a href="#dal-lake">Dal Lake</a>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h4>Talk to us</h4>
+                    <p><i class="fa-regular fa-envelope"></i> &nbsp; hello@kashmirrooh.com</p>
+                    <p><i class="fa-solid fa-phone"></i> &nbsp; +91 99000 12345</p>
+                    <p><i class="fa-solid fa-location-dot"></i> &nbsp; Srinagar, Jammu &amp; Kashmir</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <span>© 2026 Kashmir Rooh Travel. All rights reserved.</span>
+                <span>Privacy &nbsp;&nbsp; Terms</span>
+            </div>
+        </div>
+    </footer>
+
+    <dialog class="video-modal" id="videoModal" aria-label="Kashmir travel video">
+        <div class="video-modal-inner">
+            <button class="video-close" id="videoClose" type="button" aria-label="Close video">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <video id="storyVideo" controls playsinline poster="https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1600&q=88">
+                <source src="herobanner.mp4" type="video/mp4">
+                <track kind="captions" src="herobanner.en.vtt" srclang="en" label="English captions">
+                <track kind="descriptions" src="herobanner.en-descriptions.vtt" srclang="en" label="English audio descriptions">
+            </video>
+        </div>
+    </dialog>
+
+    <output class="toast" id="toast" aria-live="polite"></output>
+
+    <script>
+        const topbar = document.getElementById("topbar");
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+        const toast = document.getElementById("toast");
+        let toastTimer;
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("open");
+            document.body.classList.toggle("menu-open", isOpen);
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                document.body.classList.remove("menu-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open menu");
+                menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            });
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && navLinks.classList.contains("open")) {
+                navLinks.classList.remove("open");
+                document.body.classList.remove("menu-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open menu");
+                menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            }
+        });
+
+        window.addEventListener("scroll", () => {
+            topbar.classList.toggle("scrolled", window.scrollY > 80);
+        }, { passive: true });
+
+        const videoModal = document.getElementById("videoModal");
+        const storyVideo = document.getElementById("storyVideo");
+        const playStory = document.getElementById("playStory");
+        const videoClose = document.getElementById("videoClose");
+
+        playStory.addEventListener("click", () => {
+            videoModal.showModal();
+            document.body.classList.add("menu-open");
+            storyVideo.play().catch(() => {});
+        });
+
+        function closeStoryVideo() {
+            storyVideo.pause();
+            storyVideo.currentTime = 0;
+            videoModal.close();
+            document.body.classList.remove("menu-open");
+        }
+
+        videoClose.addEventListener("click", closeStoryVideo);
+        videoModal.addEventListener("click", (event) => {
+            if (event.target === videoModal) {
+                closeStoryVideo();
+            }
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && videoModal.open) {
+                event.preventDefault();
+                closeStoryVideo();
+            }
+        });
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+        }
+
+        document.getElementById("bookingForm").addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const place = document.getElementById("destinationInput").value.trim();
+            const date = document.getElementById("travelDate").value;
+            const style = document.getElementById("travelType").value;
+
+            if (!place || !date) {
+                return;
+            }
+
+            showToast(`Finding the best ${style.toLowerCase()} route to ${place}...`);
+        });
+
+        document.getElementById("subscribeForm").addEventListener("submit", (event) => {
+            event.preventDefault();
+            showToast("Welcome to Kashmir Rooh. Your travel stories are on the way!");
+            event.target.reset();
+        });
+
+        const today = new Date();
+        const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+            .toISOString()
+            .split("T")[0];
+
+        document.getElementById("travelDate").min = localDate;
+
+        const reveals = document.querySelectorAll(".reveal");
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        reveals.forEach((element, index) => {
+            element.style.transitionDelay = `${Math.min(index % 3, 2) * 90}ms`;
+            revealObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
